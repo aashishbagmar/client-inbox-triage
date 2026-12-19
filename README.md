@@ -28,9 +28,9 @@ Run `npm run ui` and open `http://127.0.0.1:4173`, or open `public/index.html` d
 
 ## UI demo
 
-![Inbox triage workflow, showing the review queue and a selected draft](inbox-triage-demo.gif)
+[Watch the MP4 demo](inbox-triage-demo.mp4) (25 seconds; shows loading the sample inbox, running triage, and reviewing a suggested reply).
 
-[Open the full-resolution MP4 recording](inbox-triage-demo.mp4)
+![Preview from the inbox triage app recording](inbox-triage-demo.gif)
 
 ## Review, correction, and trust plan
 
