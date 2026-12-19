@@ -1,0 +1,12 @@
+{
+  "name": "client-inbox-triage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/cli.js",
+    "ui": "node src/server.js",
+    "test": "node --test"
+  }
+}

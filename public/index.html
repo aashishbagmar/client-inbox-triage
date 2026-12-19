@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f3">
+    <title>Inbox Triage · Kelvin Home Appliances</title>
+    <link rel="stylesheet" href="app.css">
+    <script defer src="../src/triage-core.js"></script>
+    <script defer src="sample-data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Inbox Triage home">
+          <span class="brand-mark">K</span><span>Kelvin <b>Care</b></span>
+        </a>
+        <div class="local-badge"><span></span> Local workspace · No email is sent</div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">CUSTOMER OPERATIONS <span> / </span> INBOX TOOLS</p>
+          <h1>Inbox triage</h1>
+          <p class="subhead">Turn a day of support mail into a reviewable queue.</p>
+        </div>
+        <div class="run-meta"><span class="meta-dot"></span><span id="runState">Waiting for inbox</span></div>
+      </section>
+
+      <section class="workflow" aria-label="Inbox workflow">
+        <div class="step active"><span>01</span> Load inbox</div><i></i>
+        <div class="step"><span>02</span> Review triage</div><i></i>
+        <div class="step"><span>03</span> Export results</div>
+      </section>
+
+      <section class="intake card" aria-labelledby="intakeTitle">
+        <div class="intake-copy">
+          <div class="section-kicker">01 <span>INPUT</span></div>
+          <h2 id="intakeTitle">Start with an inbox export</h2>
+          <p>Choose the sample or load a JSON file with an <code>inbox</code> and <code>open_tickets_export.tickets</code>.</p>
+          <div class="intake-actions">
+            <button class="button button-primary" id="loadSample">Load sample inbox <span aria-hidden="true">↗</span></button>
+            <label class="button button-secondary file-button" for="fileInput">Choose JSON file</label>
+            <input id="fileInput" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="loaded-file" id="loadedFile" aria-live="polite">No file loaded</div>
+        </div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a JSON file or drop it here">
+          <div class="drop-icon">↑</div>
+          <strong>Drop an inbox export here</strong>
+          <span>JSON · processed locally</span>
+        </div>
+        <div class="intake-footer">
+          <span class="privacy-icon">◈</span>
+          <span><b>Private by design</b> · No model calls, no outbound mail, sensitive numbers omitted from results.</span>
+          <button class="button button-run" id="runTriage" disabled>Run triage <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="results" id="results" hidden aria-labelledby="resultsTitle">
+        <div class="results-heading">
+          <div>
+            <div class="section-kicker">02 <span>REVIEW QUEUE</span></div>
+            <h2 id="resultsTitle">Triage results <span class="count-pill" id="totalCount">0</span></h2>
+            <p class="results-caption">Suggestions are grounded in the supplied export. Confirm live status before replying.</p>
+          </div>
+          <button class="button button-secondary export-button" id="downloadOutput">Download JSON <span aria-hidden="true">↓</span></button>
+        </div>
+
+        <div class="metrics" id="metrics"></div>
+        <div class="queue-toolbar">
+          <div class="search-wrap"><span>⌕</span><input type="search" id="searchInput" placeholder="Search message, ticket or category" aria-label="Search triage results"></div>
+          <div class="filters" id="filters" role="group" aria-label="Filter by disposition">
+            <button class="filter selected" data-filter="all">All</button>
+            <button class="filter" data-filter="draft">Drafts</button>
+            <button class="filter" data-filter="human_review">Review</button>
+            <button class="filter" data-filter="no_reply">No reply</button>
+          </div>
+        </div>
+
+        <div class="queue-layout">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>MESSAGE</th><th>TYPE</th><th>RISK</th><th>TICKET</th><th>DECISION</th></tr></thead>
+              <tbody id="messageRows"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state" hidden>No messages match these filters.</div>
+          </div>
+          <aside class="detail-panel" id="detailPanel" aria-live="polite">
+            <div class="detail-empty"><span>↖</span><b>Select a message</b><p>See its reason, ticket match and suggested reply.</p></div>
+          </aside>
+        </div>
+        <div class="results-foot"><span id="visibleCount">Showing 0 messages</span><span>Drafts require review · Nothing is sent automatically</span></div>
+      </section>
+
+      <footer class="footer"><span>Kelvin Care · Inbox triage prototype</span><span>Local rules · Human review first</span></footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
