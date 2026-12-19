@@ -22,6 +22,10 @@ Each message includes a category, risk, disposition, matched ticket status, dupl
 
 Run the focused checks with `npm test`.
 
+## Live demo
+
+[Open the deployed inbox triage app](https://client-inbox-triage.vercel.app). The repository's `vercel.json` records the copy step, static output directory, and security headers; these settings take effect on the next deployment.
+
 ## Local review UI
 
 Run `npm run ui` and open `http://127.0.0.1:4173`, or open `public/index.html` directly. Load the bundled sample or choose/drop an inbox JSON export, run triage, inspect the queue and individual reasons/drafts, then download the complete `triage-output.json`. The same `src/triage-core.js` rules run in the browser; customer content stays on the machine. The UI does not send email.

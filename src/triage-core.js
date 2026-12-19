@@ -25,10 +25,10 @@ function classify(message, tickets) {
   if (/aadhaar|aadhar|\b\d{4}[ -]?\d{4}[ -]?\d{4}\b/.test(text)) {
     return { ...base, category: "sensitive_data", risk: "high", disposition: "human_review", reason: "Message contains a government identity number; handle through approved secure workflow." };
   }
-  if (/rude|extra in cash|consumer forum|legal|lawyer|third visit|third time|third mail|very disappointed|going to/.test(text)) {
+  if (/\brude\b|\bextra in cash\b|\bconsumer (?:forum|court)\b|\blegal (?:team|action|notice|proceedings)\b|\blawyer\b|\bsue\b|\bthird (?:visit|time|mail)\b|\b(?:fourth|fifth) time\b|\bagain and again\b|\bnobody is responding\b|\bvery disappointed\b|\bunacceptable\b|\bdisgusted\b|\bcomplain(?:t)?\b|\bescalat(?:e|ion)\b|\bgoing to\s+(?:file|lodge|make|report|complain|complaint|escalate|sue|approach|take)\b/.test(text)) {
     return { ...base, category: "complaint", risk: "high", disposition: "human_review", reason: "Escalated complaint or allegation requires a person." };
   }
-  if (/refund|money back|returned/.test(text)) {
+  if (/\brefund\b|\bmoney back\b|\b(?:returned|returning)\b.{0,80}\b(?:refund|money back|credited|reimburse(?:ment)?)\b|\brefund\b.{0,80}\b(?:returned|returning)\b/.test(text)) {
     return { ...base, category: "refund", risk: "high", disposition: "human_review", reason: "Refund status is not present in the supplied ticket export." };
   }
   if (/cancel/.test(text)) {
