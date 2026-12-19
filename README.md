@@ -73,6 +73,6 @@ Next, I would connect the workflow to the live inbox and service system with acc
 - [x] Weekly scale/cost estimate with labeled assumptions and pricing source
 - [x] Concrete review, correction, and auto-send gate plan
 - [x] Local input-to-output UI and embedded screen recording
-- [ ] Publish this folder to a public Git repository before submitting
+- [x] Publish this folder to a public Git repository before submitting: https://github.com/aashishbagmar/client-inbox-triage
 
 No model API is used, so no API key or `.env.example` is needed.
